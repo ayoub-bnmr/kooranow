@@ -1,0 +1,1 @@
+self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',(e)=>{e.waitUntil((async()=>{const c=await caches.keys();await Promise.all(c.map(k=>caches.delete(k)));await self.registration.unregister();const cl=await self.clients.matchAll({type:'window'});cl.forEach(x=>x.navigate('https://ayoub-bnmr.github.io/malaabnow/'));})())});
